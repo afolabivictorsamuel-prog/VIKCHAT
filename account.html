@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#075e54">
+<title>VIKCHAT — Your account</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#e8f4ef,#f7faf8);font-family:system-ui,-apple-system,sans-serif;color:#18352d;display:grid;place-items:center;padding:20px}.card{width:min(100%,420px);background:#fff;border-radius:24px;padding:28px;box-shadow:0 16px 48px #123d2c18}a{color:#087b69;text-decoration:none;font-weight:650}.brand{font-size:27px;font-weight:850;color:#075e54;letter-spacing:.3px}.sub{color:#728078;margin:6px 0 24px;font-size:14px}.switch{display:flex;background:#edf5f1;border-radius:13px;padding:4px;margin-bottom:22px}.switch button{flex:1;border:0;border-radius:10px;padding:11px;background:transparent;color:#597168;font:inherit;font-weight:700}.switch button.active{background:#075e54;color:white}.field{display:block;margin:14px 0 5px;font-size:13px;font-weight:700}.input{width:100%;padding:14px;border:1px solid #dce8e1;border-radius:12px;font:inherit;outline-color:#128c7e}.password{display:flex;gap:8px}.password input{flex:1;min-width:0}.show{border:1px solid #dce8e1;background:#f7faf8;border-radius:12px;padding:0 13px;color:#075e54;font-weight:700}.submit{width:100%;margin-top:22px;border:0;border-radius:13px;padding:15px;background:#075e54;color:white;font:inherit;font-weight:750}.note{font-size:12px;color:#7b8982;line-height:1.5;margin-top:16px}.message{min-height:20px;color:#a04431;font-size:13px;margin-top:12px}.back{display:inline-block;margin-top:20px;font-size:13px}
+</style></head>
+<body><main class="card">
+<div class="brand">VIKCHAT</div><p class="sub">Connect everyone, everywhere.</p>
+<div class="switch"><button id="loginTab" class="active" type="button">Log in</button><button id="signupTab" type="button">Create account</button></div>
+<form id="accountForm">
+<div id="nameWrap" hidden><label class="field" for="name">Your name</label><input class="input" id="name" autocomplete="name" placeholder="Enter your name"></div>
+<label class="field" for="email">Email address</label><input class="input" id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+<label class="field" for="password">Password</label><div class="password"><input class="input" id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button class="show" id="show" type="button">Show</button></div>
+<button class="submit" id="submit" type="submit">Log in</button><div class="message" id="message" role="status"></div>
+</form>
+<p class="note">Account security and sign-in will be connected to a secure authentication service in the next setup step. This screen does not save or send your password.</p>
+<a class="back" href="index.html">← Back to VIKCHAT</a>
+</main>
+<script>
+const loginTab=document.getElementById('loginTab'),signupTab=document.getElementById('signupTab'),nameWrap=document.getElementById('nameWrap'),nameInput=document.getElementById('name'),submit=document.getElementById('submit'),form=document.getElementById('accountForm'),password=document.getElementById('password'),show=document.getElementById('show'),message=document.getElementById('message');let mode='login';
+function setMode(next){mode=next;loginTab.classList.toggle('active',mode==='login');signupTab.classList.toggle('active',mode==='signup');nameWrap.hidden=mode==='login';nameInput.required=mode==='signup';submit.textContent=mode==='login'?'Log in':'Create account';password.autocomplete=mode==='login'?'current-password':'new-password';message.textContent=''}
+loginTab.onclick=()=>setMode('login');signupTab.onclick=()=>setMode('signup');show.onclick=()=>{const visible=password.type==='password';password.type=visible?'text':'password';show.textContent=visible?'Hide':'Show'};
+form.onsubmit=e=>{e.preventDefault();message.textContent='The secure account service is not connected yet. Your details have not been saved or sent.'};
+</script></body></html>
